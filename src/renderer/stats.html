@@ -1,0 +1,59 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>统计</title>
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="app-title">📊 统计</span>
+      <div class="win-btns">
+        <button class="win-btn close" title="关闭" onclick="window.close()">✕</button>
+      </div>
+    </header>
+    <div class="panel-body" id="app">
+      <div class="stat-card">
+        <div>今日</div>
+        <div class="big"><span id="today-minutes">0</span> 分钟</div>
+        <div style="color: #6b6257; font-size: 0.85rem">
+          番茄 <b id="today-pomo">0</b> 个 · 正计时 <b id="today-countup">0</b> 段 ·
+          打断 <b id="today-int">0</b> 次
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="stat-mini"><div>本周</div><b id="week-min">0</b> 分钟<div class="sub">🍅 <span id="week-pomo">0</span></div></div>
+        <div class="stat-mini"><div>本月</div><b id="month-min">0</b> 分钟<div class="sub">🍅 <span id="month-pomo">0</span></div></div>
+        <div class="stat-mini"><div>今年</div><b id="year-min">0</b> 分钟<div class="sub">🍅 <span id="year-pomo">0</span></div></div>
+      </div>
+      <div class="preset-row">
+        <button id="csv">导出 CSV 报表</button>
+      </div>
+      <p class="msg" id="csv-msg"></p>
+
+      <h2>坚持热力图（近 15 周）</h2>
+      <div class="stat-card">
+        <div class="heat" id="heat"></div>
+        <div class="heat-legend">
+          少 <i class="lv0"></i><i class="lv1"></i><i class="lv2"></i><i class="lv3"></i><i class="lv4"></i> 多
+        </div>
+      </div>
+
+      <h2>时间分布（按标签）</h2>
+      <div class="stat-card donut-card">
+        <svg id="donut" viewBox="0 0 120 120" width="120" height="120"></svg>
+        <div id="donut-legend" class="donut-legend"></div>
+      </div>
+
+      <h2>任务投入</h2>
+      <div class="stat-card" id="by-task"><div style="color: #a89e91">暂无绑定任务的计时</div></div>
+
+      <h2>打断记录（共 <span id="int-total">0</span> 次）</h2>
+      <div class="stat-card" id="int-list"><div style="color: #a89e91">暂无记录</div></div>
+
+      <h2>近 14 天（分钟）</h2>
+      <div class="stat-card" id="days"></div>
+    </div>
+    <script type="module" src="./src/stats.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>迷你计时</title>
+  </head>
+  <body style="background: #2b2b2b">
+    <div class="mini-body" id="app">
+      <div class="mini-row">
+        <span class="phase" id="phase">专注</span>
+        <span class="t" id="time">25:00</span>
+        <button class="mini-btn" id="toggle" title="开始/暂停">▶</button>
+        <button class="mini-btn" id="skip" title="跳过/完成">⏭</button>
+        <button class="mini-btn" id="close" title="关闭">✕</button>
+      </div>
+      <div class="mini-bar"><i id="fill" style="width: 0%"></i></div>
+    </div>
+    <script type="module" src="./src/mini.ts"></script>
+  </body>
+</html>

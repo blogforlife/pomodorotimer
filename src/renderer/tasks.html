@@ -1,0 +1,38 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>任务</title>
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="app-title">☰ 任务</span>
+      <div class="win-btns">
+        <button class="win-btn close" title="关闭" onclick="window.close()">✕</button>
+      </div>
+    </header>
+    <div class="panel-body">
+      <div class="task-add">
+        <input id="title" placeholder="新任务，如：剪辑视频" maxlength="100" />
+        <div class="task-add-row">
+          <select id="priority">
+            <option value="high">高</option>
+            <option value="medium" selected>中</option>
+            <option value="low">低</option>
+          </select>
+          <input id="due" type="date" />
+          <select id="repeat">
+            <option value="none">不重复</option>
+            <option value="daily">每天</option>
+            <option value="weekly">每周</option>
+            <option value="monthly">每月</option>
+          </select>
+          <button id="add" class="primary">添加</button>
+        </div>
+      </div>
+      <div id="list"></div>
+      <p class="msg" id="msg"></p>
+    </div>
+    <script type="module" src="./src/tasks.ts"></script>
+  </body>
+</html>

@@ -1,0 +1,101 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>设置</title>
+  </head>
+  <body>
+    <header class="titlebar">
+      <span class="app-title">⚙ 设置</span>
+      <div class="win-btns">
+        <button class="win-btn close" title="关闭" onclick="window.close()">✕</button>
+      </div>
+    </header>
+    <div class="panel-body">
+      <h2>预设</h2>
+      <div class="preset-row">
+        <button id="preset-classic">经典 25/5</button>
+        <button id="preset-5217">52/17</button>
+        <button id="preset-free">自由计时</button>
+      </div>
+
+      <h2>计时模式</h2>
+      <div class="check-row">
+        <label><input type="radio" name="mode" value="countdown" /> 倒计时</label>
+        <label style="margin-left: 1rem"><input type="radio" name="mode" value="countup" /> 正计时（跑步/带娃等开放计时）</label>
+      </div>
+
+      <h2>时长（分钟）</h2>
+      <div class="grid-2">
+        <label class="field">专注<input id="work" type="number" min="1" max="180" /></label>
+        <label class="field">短休<input id="short" type="number" min="1" max="60" /></label>
+        <label class="field">长休<input id="long" type="number" min="1" max="120" /></label>
+        <label class="field">几个番茄后长休<input id="every" type="number" min="1" max="8" /></label>
+      </div>
+
+      <h2>目标与行为</h2>
+      <label class="field">每日番茄目标（0 = 不设目标）<input id="goal" type="number" min="0" max="24" /></label>
+      <label class="field">主题
+        <select id="theme">
+          <option value="system">跟随系统</option>
+          <option value="light">浅色</option>
+          <option value="dark">深色</option>
+        </select>
+      </label>
+      <div class="check-row">
+        <label><input id="autoNext" type="checkbox" /> 自动开始下一阶段</label>
+      </div>
+      <div class="check-row">
+        <label><input id="hotkey" type="checkbox" /> 全局快捷键 Ctrl+Alt+T 唤回主窗口</label>
+      </div>
+      <div class="check-row">
+        <label><input id="login" type="checkbox" /> 开机自启</label>
+      </div>
+
+      <h2>提示音</h2>
+      <div class="grid-2">
+        <label class="field">音量（0~100）<input id="volume" type="number" min="0" max="100" /></label>
+        <label class="field">音调
+          <select id="tone">
+            <option value="low">低</option>
+            <option value="mid">中</option>
+            <option value="high">高</option>
+          </select>
+        </label>
+      </div>
+      <div class="check-row">
+        <label><input id="sound" type="checkbox" /> 启用阶段提示音（桌面端以铃声+通知代替震动）</label>
+      </div>
+
+      <h2>标签（逗号分隔，用于统计分类）</h2>
+      <label class="field"><textarea id="tags"></textarea></label>
+
+      <h2>数据备份</h2>
+      <div class="preset-row">
+        <button id="export">导出备份</button>
+        <button id="import">导入恢复</button>
+        <button id="report">生成 AI 报告</button>
+      </div>
+      <p class="msg" id="backup-msg" style="color: #6b6257">
+        导入会覆盖当前全部数据；AI 报告 = 安装目录的 Markdown 数据投影（自动刷新）
+      </p>
+
+      <button id="save" class="primary" style="width: 100%; margin-top: 0.4rem">保存设置</button>
+      <p class="msg" id="msg"></p>
+
+      <h2>关于</h2>
+      <div class="stat-card">
+        <div style="font-size: 1rem">
+          <b>🍅 番茄时钟</b> <span class="ver" id="app-ver"></span>
+        </div>
+        <p style="font-size: 0.82rem; color: var(--text-dim); line-height: 1.65; margin: 0.55rem 0">
+          专注工作法桌面计时器：番茄循环与正计时双模式、任务待办绑定番茄、
+          热力图/饼图统计与打断复盘、数据备份与 AI 可读报告。数据本地持久化，
+          支持深色模式、托盘悬浮窗与全局快捷键。
+        </p>
+        <div class="tag-line"><span>运行时</span><b id="rt-ver">…</b></div>
+      </div>
+    </div>
+    <script type="module" src="./src/settings.ts"></script>
+  </body>
+</html>
