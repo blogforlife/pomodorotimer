@@ -69,7 +69,7 @@
 | 功能 | 说明 | 实现位置 |
 |---|---|---|
 | 系统通知 | 阶段结束 / 记录会话 / 导出成功 | `Notification` |
-| 系统对话框 | 保存/打开/确认（备份、CSV、拖放检查） | `dialog`（主进程） |
+| 系统对话框 | 保存/打开/确认（备份、CSV） | `dialog`（主进程） |
 | **开机自启** | 设置开关 | `app.setLoginItemSettings` |
 | 外链拦截 | http(s) 交系统浏览器，应用内永不开新窗 | `setWindowOpenHandler` |
 | 单实例 | 双开唤回而非重复启动 | `requestSingleInstanceLock` |
@@ -96,7 +96,7 @@
 | CI | GitHub Actions，Windows + Ubuntu 双平台 |
 | 日志 | userData/logs 按天分文件，级别过滤（LOG_LEVEL），页面 console 回传 |
 | 打包 | Forge + trim-dist（-82MB）+ NSIS 向导安装器（约 98MB） |
-| 安全模型 | 通道白名单、handle 参数校验、路径不出桥、外链拦截 |
+| 安全模型 | 通道白名单、handle 参数校验、敏感信息不回传页面、外链拦截 |
 
 ## 八、键盘快捷键总表
 

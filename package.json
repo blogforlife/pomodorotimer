@@ -16,10 +16,6 @@
     "scripts":  {
                     "start":  "electron-forge start",
                     "package":  "electron-forge package",
-                    "make":  "electron-forge make",
-                    "release":  "electron-forge release",
-                    "lint":  "oxlint \u0026\u0026 oxfmt --check",
-                    "lint:fix":  "oxlint --fix \u0026\u0026 oxfmt --write",
                     "installer":  "electron-forge package \u0026\u0026 node tools/trim-dist.mjs out/番茄时钟-win32-x64 --aggressive \u0026\u0026 electron-builder --win nsis --prepackaged out/番茄时钟-win32-x64",
                     "typecheck":  "vue-tsc --noEmit",
                     "test":  "vitest run",
@@ -27,10 +23,6 @@
                 },
     "devDependencies":  {
                             "@electron-forge/cli":  "^8.0.1",
-                            "@electron-forge/maker-deb":  "^8.0.1",
-                            "@electron-forge/maker-rpm":  "^8.0.1",
-                            "@electron-forge/maker-squirrel":  "^8.0.1",
-                            "@electron-forge/maker-zip":  "^8.0.1",
                             "@electron-forge/plugin-auto-unpack-natives":  "^8.0.1",
                             "@electron-forge/plugin-fuses":  "^8.0.1",
                             "@electron-forge/plugin-vite":  "^8.0.1",
@@ -40,15 +32,12 @@
                             "electron":  "45.5.0",
                             "electron-builder":  "^26.18.0",
                             "happy-dom":  "^21.0.4",
-                            "oxfmt":  "^0.41.0",
-                            "oxlint":  "^1.96.0",
                             "typescript":  "^5.9.3",
                             "vite":  "^8.4.0",
                             "vitest":  "^5.1.2",
                             "vue-tsc":  "^3.3.14"
                         },
     "dependencies":  {
-                         "electron-squirrel-startup":  "^1.0.1",
                          "vue":  "^3.5.46"
                      },
     "build":  {

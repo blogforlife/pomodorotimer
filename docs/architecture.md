@@ -49,7 +49,7 @@
 | `data:export` | → 保存路径 \| null | 备份单文件 JSON |
 | `data:import` | → ImportResult \| null | 校验 + 覆盖确认 + 设置热更新 |
 | `tasks:list/add/update/delete/toggleDone/addSubtask/toggleSubtask` | Task 相关 | 标题 1~100、枚举、日期格式校验 |
-| `file:inspect` | filePath | 扩展名白名单 + 2MB 上限；**不回传路径** |
+| `file:inspect` | — | （已移除：拖放文件检查是教学演示，与产品无关，连同 UI 一并清理） |
 
 ### 模式 B：广播（send ↔ on）
 - `timer:tick`（TimerState）：计时状态变化时发给**所有窗口**（秒级去重）；同时更新窗口标题与托盘 tooltip。
@@ -85,5 +85,5 @@
 1. `nodeIntegration:false / contextIsolation:true / sandbox:true`（Electron 默认，不许开倒车）。
 2. 系统能力只住主进程；页面只通过桥的具名函数请求。
 3. handle 参数白名单（数字区间、枚举、日期正则、字符串长度）。
-4. 文件路径：拖放的 `File` 在桥内用 `webUtils.getPathForFile` 换路径，**路径不出桥**，结果不含完整路径。
+4. 路径等敏感信息在主进程侧消化，**不回传完整路径**给页面（设计原则，源自已移除的拖放检查通道）。
 5. 主进程日志记录一切越权尝试（非法参数、拦截导航、拒绝的文件类型）。

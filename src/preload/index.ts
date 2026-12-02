@@ -1,4 +1,4 @@
-import { contextBridge, ipcRenderer, webUtils } from 'electron';
+import { contextBridge, ipcRenderer } from 'electron';
 import type { AppSettings, Priority, Repeat, TimerState, StatsSummary, Task, VersionInfo, ImportResult } from '../shared/types';
 
 console.log('[桥] preload 已就绪');
@@ -42,10 +42,6 @@ contextBridge.exposeInMainWorld('api', {
   exportData: (): Promise<string | null> => ipcRenderer.invoke('data:export'),
   importData: (): Promise<ImportResult | null> => ipcRenderer.invoke('data:import'),
   generateReport: (): Promise<string> => ipcRenderer.invoke('report:generate'),
-
-  // 拖放检查（真实路径不出桥）
-  inspectFile: (file: File): Promise<{ name: string; size: number; lines: number | null; preview: string }> =>
-    ipcRenderer.invoke('file:inspect', webUtils.getPathForFile(file)),
 
   // 状态推送
   onTick: (callback: (state: TimerState) => void): void => {

@@ -1,12 +1,10 @@
 import { app, BrowserWindow } from 'electron';
-import started from 'electron-squirrel-startup';
 import { logger } from './logger';
 import { createWindow, getMainWindow, setQuitting } from './window';
 import { registerAppIpc } from './ipc/app';
 import { registerTimerIpc } from './ipc/timer';
 import { registerStatsIpc } from './ipc/stats';
 import { registerTasksIpc } from './ipc/tasks';
-import { registerFileIpc } from './ipc/file';
 import { registerDataIpc } from './ipc/data';
 import { onTimerState, formatRemaining, getSnapshot } from './timer';
 import { refreshReportsNow } from './store';
@@ -31,7 +29,6 @@ registerAppIpc();
 registerTimerIpc();
 registerStatsIpc();
 registerTasksIpc();
-registerFileIpc();
 registerDataIpc();
 
 // 计时状态：广播所有窗口（模式 B）+ 标题 + 托盘
@@ -46,8 +43,6 @@ onTimerState((s) => {
   }
   updateTray(s);
 });
-
-if (started) app.quit();
 
 const gotTheLock = app.requestSingleInstanceLock();
 

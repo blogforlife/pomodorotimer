@@ -22,7 +22,6 @@ export function registerAppIpc(): void {
     const win = BrowserWindow.fromWebContents(event.sender);
     if (action === 'minimize') win?.minimize();
     else if (action === 'hide') win?.hide();
-    else if (action === 'close') win?.close();
     else throw new Error('非法参数');
     return true;
   });

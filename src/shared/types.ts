@@ -159,7 +159,6 @@ export interface WindowApi {
   exportData: () => Promise<string | null>;
   importData: () => Promise<ImportResult | null>;
   generateReport: () => Promise<string>;
-  inspectFile: (file: File) => Promise<{ name: string; size: number; lines: number | null; preview: string }>;
   onTick: (callback: (state: TimerState) => void) => void;
 }
 
